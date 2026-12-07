@@ -132,6 +132,13 @@ def test_read_line_range(project):
     assert "lines 2-2 of 3" in out and "return a - b" in out and "def add" not in out
 
 
+def test_every_schema_has_a_tool(project):
+    from tools import TOOL_SCHEMAS
+    agent = Agent(Workspace(project), scripted("ok"))
+    names = {s["function"]["name"] for s in TOOL_SCHEMAS}
+    assert names == set(agent.tools) and len(agent.schemas) == 8
+
+
 def test_context_is_included_in_task(project):
     model = scripted("ok")
     Agent(Workspace(project), model).run("fix it", context={"open_file": "calc.py", "diagnostics": ["E1 bad"]})

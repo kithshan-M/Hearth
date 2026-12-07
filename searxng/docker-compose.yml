@@ -1,0 +1,15 @@
+# Private web search for the agent. Start: docker compose up -d   Stop: docker compose down
+# Test: http://localhost:8888/search?q=python&format=json
+services:
+  searxng:
+    image: searxng/searxng:latest
+    container_name: hearth-searxng
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8888:8080"   # this machine only
+    volumes:
+      - ./settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      # Set in searxng/.env (git-ignored). Generate one with: python -c "import secrets; print(secrets.token_hex(32))"
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?Create searxng/.env with SEARXNG_SECRET=<random hex>}
+      SEARXNG_BASE_URL: http://localhost:8888/

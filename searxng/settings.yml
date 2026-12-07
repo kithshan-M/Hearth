@@ -1,0 +1,17 @@
+# Start from SearXNG's defaults and change only what the agent needs.
+use_default_settings: true
+
+general:
+  instance_name: "hearth-search"
+
+server:
+  # The real key comes from the SEARXNG_SECRET environment variable (see docker-compose.yml).
+  secret_key: "overridden-by-SEARXNG_SECRET"
+  limiter: false          # only this machine uses it, so no rate limiting
+  image_proxy: false
+
+search:
+  safe_search: 0
+  formats:
+    - html
+    - json                # required: the agent asks for JSON results

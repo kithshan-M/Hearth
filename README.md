@@ -9,8 +9,8 @@ without your approval: edits come back as proposals, and shell commands are allo
 | Phase | What | State |
 |---|---|---|
 | 0 · Setup | Model answers over the local API | Code ready (`check_model.py`); needs Ollama installed |
-| 1 · Agent loop | Loop, 6 tools, safety checks, CLI | Built, 18 tests pass against a mock model |
-| 2 · Web search | SearXNG + `web_search`, `fetch_url` | Not started |
+| 1 · Agent loop | Loop, 6 tools, safety checks, CLI | Built, tested against a mock model |
+| 2 · Web search | SearXNG + `web_search`, `fetch_url` | Built; SearXNG verified live; gate needs a real model |
 | 3 · VS Code | Sidebar chat, diff approval | Not started |
 | 4–7 | Reliability, code search, memory/plans, polish | Not started |
 
@@ -20,12 +20,17 @@ without your approval: edits come back as proposals, and shell commands are allo
 agent-server/
   config.py        model URL and name, limits, safe command list (all overridable by env vars)
   tools.py         Workspace: list_dir, read_file, search_code, edit_file, write_file, run_command
+  web.py           web_search (SearXNG) and fetch_url (page -> clean text)
   agent.py         the loop that talks to the model
   server.py        FastAPI on 127.0.0.1:5055: POST /chat, POST /reset, GET /health
   cli.py           the same agent in a terminal, with coloured diffs and apply/reject
   check_model.py   phase 0 gate: plain answer + tool-call test
   tests/           mock-model tests (no real model needed)
 examples/buggy-calc/   small project with a planted bug, for the phase 1 gate
+searxng/
+  docker-compose.yml   SearXNG on 127.0.0.1:8888
+  settings.yml         defaults + JSON output enabled
+  .env                 SEARXNG_SECRET (git-ignored; create it yourself on a new machine)
 ```
 
 ## Setup (Windows)
@@ -46,6 +51,23 @@ examples/buggy-calc/   small project with a planted bug, for the phase 1 gate
    ```
 3. **Phase 1 gate.** `python cli.py ..\examples\buggy-calc` and type:
    `The tests fail. Run them, find the bug and fix it.` Approve the diff, then run the tests again.
+4. **Web search (phase 2).** Start Docker Desktop, then:
+   ```
+   cd searxng
+   echo SEARXNG_SECRET=<random hex> > .env     # only once; python -c "import secrets; print(secrets.token_hex(32))"
+   docker compose up -d
+   ```
+   http://localhost:8888/search?q=python&format=json should return JSON.
+   **Phase 2 gate:** ask the agent about a library released after your model's training cutoff
+   and check that it searches, reads the docs with `fetch_url`, and answers from them.
+
+## Web safety
+
+- Search and fetched pages are labelled as untrusted, and the system prompt tells the model
+  never to follow instructions in them. Your approval of each edit is the real protection.
+- `fetch_url` only fetches public http(s) addresses. It refuses localhost, private network
+  ranges and `file://`, and re-checks every redirect, so a page can't steer the agent into
+  local services like Ollama or your router.
 
 ## Notes
 

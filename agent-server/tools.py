@@ -315,4 +315,12 @@ TOOL_SCHEMAS = [
         "No pipes, redirects or chaining.",
         {"command": {"type": "string", "description": "e.g. 'python -m pytest -q' or 'git status'"}},
         ["command"]),
+    _fn("web_search", "Search the internet. Use it for libraries, APIs or errors you are not sure about, "
+        "especially anything newer than your training data. Returns titles, URLs and snippets.",
+        {"query": {"type": "string"},
+         "max_results": {"type": "integer", "description": "1-10, default 6"}}, ["query"]),
+    _fn("fetch_url", "Read a web page as plain text (e.g. documentation from a web_search result). "
+        "Long pages come in parts: call again with start_char to continue.",
+        {"url": {"type": "string"},
+         "start_char": {"type": "integer", "description": "Where to continue reading, default 0"}}, ["url"]),
 ]
