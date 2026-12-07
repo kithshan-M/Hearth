@@ -1,0 +1,139 @@
+body {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+.status {
+  padding: 4px 10px;
+  font-size: 11px;
+  border-bottom: 1px solid var(--vscode-panel-border);
+  color: var(--vscode-descriptionForeground);
+}
+.status.ok::before { content: "● "; color: var(--vscode-testing-iconPassed, #3fb950); }
+.status.bad { color: var(--vscode-errorForeground); }
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 10px;
+}
+
+.hint {
+  color: var(--vscode-descriptionForeground);
+  line-height: 1.5;
+  padding: 6px 0;
+}
+
+.msg {
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.msg.user {
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent);
+}
+.msg.agent {
+  background: var(--vscode-editor-background);
+  border: 1px solid var(--vscode-panel-border);
+}
+.msg.error {
+  color: var(--vscode-errorForeground);
+  border: 1px solid var(--vscode-inputValidation-errorBorder, var(--vscode-errorForeground));
+}
+
+code {
+  font-family: var(--vscode-editor-font-family);
+  font-size: var(--vscode-editor-font-size);
+  background: var(--vscode-textCodeBlock-background);
+  padding: 0 3px;
+  border-radius: 3px;
+}
+pre {
+  background: var(--vscode-textCodeBlock-background);
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+pre code { padding: 0; background: none; }
+
+.edits { margin-top: 10px; }
+.edits-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--vscode-descriptionForeground);
+  margin-bottom: 4px;
+}
+.edit {
+  border: 1px solid var(--vscode-panel-border);
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin: 4px 0;
+}
+.edit.applied { border-color: var(--vscode-testing-iconPassed, #3fb950); }
+.edit.rejected { opacity: 0.6; }
+.edit-path { font-family: var(--vscode-editor-font-family); margin-bottom: 6px; }
+.edit-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.edit-note { font-size: 11px; color: var(--vscode-errorForeground); margin-top: 4px; }
+.edit-note:empty { display: none; }
+.done { font-size: 12px; color: var(--vscode-descriptionForeground); }
+.badge {
+  font-family: var(--vscode-font-family);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: var(--vscode-badge-background);
+  color: var(--vscode-badge-foreground);
+}
+
+details { margin-top: 8px; font-size: 12px; color: var(--vscode-descriptionForeground); }
+details ol { margin: 4px 0 0; padding-left: 20px; }
+details li { font-family: var(--vscode-editor-font-family); font-size: 11px; margin: 2px 0; }
+
+.composer {
+  border-top: 1px solid var(--vscode-panel-border);
+  padding: 8px 10px;
+}
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--vscode-input-foreground);
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, transparent);
+  border-radius: 4px;
+  padding: 6px;
+}
+textarea:focus { outline: 1px solid var(--vscode-focusBorder); }
+.row { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; gap: 8px; }
+.working { font-size: 12px; color: var(--vscode-descriptionForeground); }
+.row button { margin-left: auto; }
+
+button {
+  font-family: inherit;
+  font-size: 12px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  color: var(--vscode-button-foreground);
+  background: var(--vscode-button-background);
+}
+button:hover { background: var(--vscode-button-hoverBackground); }
+button:disabled { opacity: 0.5; cursor: default; }
+button.secondary {
+  color: var(--vscode-button-secondaryForeground);
+  background: var(--vscode-button-secondaryBackground);
+}
+button.secondary:hover { background: var(--vscode-button-secondaryHoverBackground); }

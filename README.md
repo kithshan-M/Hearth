@@ -11,7 +11,7 @@ without your approval: edits come back as proposals, and shell commands are allo
 | 0 · Setup | Model answers over the local API | Code ready (`check_model.py`); needs Ollama installed |
 | 1 · Agent loop | Loop, 6 tools, safety checks, CLI | Built, tested against a mock model |
 | 2 · Web search | SearXNG + `web_search`, `fetch_url` | Built; SearXNG verified live; gate needs a real model |
-| 3 · VS Code | Sidebar chat, diff approval | Not started |
+| 3 · VS Code | Sidebar chat, diff approval | Built; compiles; server path tested end to end with a fake model; UI needs a manual F5 check |
 | 4–7 | Reliability, code search, memory/plans, polish | Not started |
 
 ## Layout
@@ -27,6 +27,12 @@ agent-server/
   check_model.py   phase 0 gate: plain answer + tool-call test
   tests/           mock-model tests (no real model needed)
 examples/buggy-calc/   small project with a planted bug, for the phase 1 gate
+vscode-extension/
+  src/extension.ts     commands, editor context (project, open file, selection, errors)
+  src/chatView.ts      sidebar chat, pending edits, apply/reject
+  src/edits.ts         diff view for proposals; applies approved edits (Ctrl+Z undoes them)
+  src/api.ts           HTTP client for the agent server (long timeout for CPU models)
+  media/               webview script, styles, activity-bar icon
 searxng/
   docker-compose.yml   SearXNG on 127.0.0.1:8888
   settings.yml         defaults + JSON output enabled
@@ -60,6 +66,23 @@ searxng/
    http://localhost:8888/search?q=python&format=json should return JSON.
    **Phase 2 gate:** ask the agent about a library released after your model's training cutoff
    and check that it searches, reads the docs with `fetch_url`, and answers from them.
+
+5. **VS Code extension (phase 3).** With `python server.py` running:
+   ```
+   cd vscode-extension
+   npm install
+   code .
+   ```
+   Press **F5**. In the new window, open a project folder (try `examples/buggy-calc`), click the
+   robot icon in the left bar and type a task. Each proposed change appears as a card with
+   **View diff / Apply / Reject**; the first diff opens automatically. Right-click in a file for
+   **Fix Errors in This File** or (with a selection) **Ask About Selection**. The **+** button starts
+   a new conversation. Settings: `localAgent.serverUrl`, `localAgent.requestTimeoutMinutes`.
+
+   **Phase 3 gate:** diff approval works on real edits: apply one, check the file, undo with Ctrl+Z.
+
+   To install it permanently: `npm install -g @vscode/vsce`, `vsce package`, then
+   `code --install-extension local-coding-agent-0.1.0.vsix`.
 
 ## Web safety
 

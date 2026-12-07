@@ -1,0 +1,118 @@
+{
+  "name": "local-coding-agent",
+  "displayName": "Hearth: Local Coding Agent",
+  "description": "Chat with a coding agent that runs on your own computer. Every edit is a diff you approve.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "localAgent",
+          "title": "Local Agent",
+          "icon": "media/robot.svg"
+        }
+      ]
+    },
+    "views": {
+      "localAgent": [
+        {
+          "type": "webview",
+          "id": "localAgent.chat",
+          "name": "Chat"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "localAgent.fixErrors",
+        "title": "Fix Errors in This File",
+        "category": "Local Agent"
+      },
+      {
+        "command": "localAgent.askAboutSelection",
+        "title": "Ask About Selection",
+        "category": "Local Agent"
+      },
+      {
+        "command": "localAgent.newConversation",
+        "title": "New Conversation",
+        "category": "Local Agent",
+        "icon": "$(add)"
+      },
+      {
+        "command": "localAgent.checkServer",
+        "title": "Check Agent Server",
+        "category": "Local Agent",
+        "icon": "$(pulse)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "localAgent.fixErrors",
+          "group": "localAgent@1",
+          "when": "resourceScheme == file"
+        },
+        {
+          "command": "localAgent.askAboutSelection",
+          "group": "localAgent@2",
+          "when": "editorHasSelection && resourceScheme == file"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "localAgent.newConversation",
+          "when": "view == localAgent.chat",
+          "group": "navigation@1"
+        },
+        {
+          "command": "localAgent.checkServer",
+          "when": "view == localAgent.chat",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Local Agent",
+      "properties": {
+        "localAgent.serverUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:5055",
+          "description": "Address of the agent server (agent-server/server.py)."
+        },
+        "localAgent.requestTimeoutMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "description": "How long to wait for one task. Models running on the CPU can take many minutes."
+        },
+        "localAgent.saveFileBeforeSending": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the open file before sending a task, so the agent reads what you see."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
